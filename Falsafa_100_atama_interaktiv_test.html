@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Falsafa — 100 ta atama interaktiv testi</title>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#687386;--bg:#f4f6fa;--card:#fff;--line:#e3e8f0;--accent:#244c91;--good:#167a4b;--bad:#b42335}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:24px 16px 40px}.head{margin-bottom:18px}.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.2;margin:8px 0}.sub{color:var(--muted);margin:8px 0 18px}
+.stats{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin-bottom:8px}
+.track{height:8px;background:#e1e7f0;border-radius:99px;overflow:hidden;margin-bottom:18px}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,28px);box-shadow:0 8px 26px #1720330a}
+.qnum{color:var(--muted);font-size:14px;font-weight:600}.term{font-size:clamp(22px,4.8vw,30px);font-weight:750;margin:10px 0 6px}.prompt{color:var(--muted);margin:0 0 18px}
+.answers{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s,background .15s}
+.option:hover:not(:disabled){border-color:var(--accent);background:#f8faff}.letter{flex:0 0 28px;height:28px;border-radius:8px;background:#eef2f8;color:#3d4e69;display:grid;place-items:center;font-weight:700;font-size:13px}
+.option.correct{border-color:var(--good);background:#effaf4}.option.correct .letter{background:var(--good);color:white}.option.wrong{border-color:var(--bad);background:#fff3f4}.option.wrong .letter{background:var(--bad);color:white}
+.feedback{margin-top:16px;padding:14px;border-radius:12px;display:none}.feedback.show{display:block}.feedback.good{background:#effaf4;color:#145c3a}.feedback.bad{background:#fff3f4;color:#8f1d2b}
+.explain{font-size:14px;margin-top:6px}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+button.primary{border:0;border-radius:12px;padding:13px 20px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:not-allowed}.tip{font-size:13px;color:var(--muted)}
+.result{display:none;text-align:center;padding:24px 0}.result.show{display:block}.score{font-size:48px;font-weight:800;color:var(--accent)}.review{margin-top:20px;text-align:left;border-top:1px solid var(--line);padding-top:16px}.review h3{margin-bottom:8px}.review p{margin:6px 0;color:var(--muted)}
+@media(max-width:520px){main{padding:16px 12px 30px}.stats{font-size:12px}.actions{align-items:stretch}.tip{max-width:55%}}
+</style>
+</head>
+<body>
+<main>
+  <header class="head">
+    <div class="eyebrow">Falsafa • yodlash mashqi</div>
+    <h1>100 ta atama — interaktiv test</h1>
+    <p class="sub">Savolda atama beriladi. Variantlardan uning to‘g‘ri izohini tanla. Xato javobda izoh chiqadi.</p>
+  </header>
+  <div class="stats"><span id="progressText">Savol 1 / 100</span><span id="scoreText">To‘g‘ri: 0</span></div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <section class="card" id="quiz">
+    <div id="questionArea">
+      <div class="qnum" id="qnum"></div>
+      <div class="term" id="term"></div>
+      <p class="prompt">Ushbu atamaning izohini belgilang:</p>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions">
+        <span class="tip">Javobni tanlagach, keyingi savolni bosing.</span>
+        <button class="primary" id="next" disabled>Keyingi savol →</button>
+      </div>
+    </div>
+    <div class="result" id="result">
+      <div class="eyebrow">Test yakunlandi</div>
+      <h2>100 ta atama bo‘yicha natija</h2>
+      <div class="score" id="finalScore"></div>
+      <p id="resultText"></p>
+      <button class="primary" id="restart">Qayta boshlash ↻</button>
+      <div class="review" id="review"></div>
+    </div>
+  </section>
+</main>
+<script>
+const terms = [{"n": 1, "term": "Ontologiya", "definition": "Borliq haqidagi ta’limot."}, {"n": 2, "term": "Gnoseologiya", "definition": "Bilish nazariyasi."}, {"n": 3, "term": "Aksiologiya", "definition": "Qadriyatlar haqidagi ta’limot."}, {"n": 4, "term": "Metafizika", "definition": "Borliqning tub asoslari va mohiyatini o‘rganuvchi ta’limot."}, {"n": 5, "term": "Dialektika", "definition": "O‘zaro bog‘liqlik va rivojlanish haqidagi ta’limot."}, {"n": 6, "term": "Metodologiya", "definition": "Metodlar va tadqiqot usullari haqidagi ta’limot."}, {"n": 7, "term": "Mantiq", "definition": "To‘g‘ri fikrlash qonunlari va shakllari haqidagi fan."}, {"n": 8, "term": "Etika", "definition": "Axloq haqidagi falsafiy ta’limot."}, {"n": 9, "term": "Estetika", "definition": "Go‘zallik va san’at haqidagi falsafiy ta’limot."}, {"n": 10, "term": "Aksioma", "definition": "Nazariya doirasida isbotsiz qabul qilinadigan boshlang‘ich qoida."}, {"n": 11, "term": "Germenevtika", "definition": "Tushunish va talqin qilish haqidagi ta’limot."}, {"n": 12, "term": "Pragmatizm", "definition": "G‘oya va bilimni amaliy natijasi orqali baholovchi yo‘nalish."}, {"n": 13, "term": "Empirizm", "definition": "Tajribani bilimning asosiy manbai deb biluvchi yo‘nalish."}, {"n": 14, "term": "Ratsionalizm", "definition": "Aql va tafakkurni bilimning asosiy manbai deb biluvchi yo‘nalish."}, {"n": 15, "term": "Idealizm", "definition": "Ruhiy yoki g‘oyaviy asosni birlamchi deb biluvchi yo‘nalish."}, {"n": 16, "term": "Materializm", "definition": "Materiyani borliqning birlamchi asosi deb biluvchi yo‘nalish."}, {"n": 17, "term": "Determinizm", "definition": "Hodisalar sabab va qonuniyatlar bilan bog‘liq deb qarovchi ta’limot."}, {"n": 18, "term": "Indeterminizm", "definition": "Qat’iy sababiy belgilanganlikni cheklovchi falsafiy qarash."}, {"n": 19, "term": "Sekulyarizm", "definition": "Davlat va ijtimoiy institutlarning dunyoviy tamoyillarga asoslanishi."}, {"n": 20, "term": "Agnostitsizm", "definition": "Ayrim mutlaq haqiqatlarni bilish imkoniyatiga shubha bilan qarash."}, {"n": 21, "term": "Nigilizm", "definition": "Qadriyat va me’yorlarni rad etuvchi qarash."}, {"n": 22, "term": "Ateizm", "definition": "Xudo yoki xudolarning mavjudligiga ishonmaslik."}, {"n": 23, "term": "Panteizm", "definition": "Xudo va tabiatni yagona borliq sifatida talqin qilish."}, {"n": 24, "term": "Deizm", "definition": "Olamni yaratgan, lekin uning tabiiy jarayonlariga aralashmaydi deb qaraladigan yaratuvchi haqidagi ta’limot."}, {"n": 25, "term": "Monizm", "definition": "Borliqning yagona asosini tan oluvchi ta’limot."}, {"n": 26, "term": "Dualizm", "definition": "Borliqning ikki mustaqil asosini tan oluvchi qarash."}, {"n": 27, "term": "Plyuralizm", "definition": "Ko‘plik va turli mustaqil qarashlarni tan oluvchi ta’limot."}, {"n": 28, "term": "Sofistika", "definition": "Bahs va notiqlik san’atiga urg‘u bergan qadimgi yunon yo‘nalishi."}, {"n": 29, "term": "Skeptitsizm", "definition": "Bilim va da’volarni shubha hamda tanqidiy tekshiruvdan o‘tkazish."}, {"n": 30, "term": "Stoitsizm", "definition": "Aql, fazilat va ichki matonatga asoslangan falsafiy maktab."}, {"n": 31, "term": "Evdemonizm", "definition": "Baxt-saodatni inson hayotining oliy maqsadi deb biluvchi ta’limot."}, {"n": 32, "term": "Gedonizm", "definition": "Lazzat va rohatni muhim hayotiy mezon deb biluvchi qarash."}, {"n": 33, "term": "Utilitarizm", "definition": "Harakatning axloqiy qiymatini foydali oqibatlari bilan baholovchi ta’limot."}, {"n": 34, "term": "Gumanizm", "definition": "Inson qadr-qimmati va kamolotini ulug‘lovchi qarash."}, {"n": 35, "term": "Egosentrizm", "definition": "O‘z «men»ini va nuqtayi nazarini markazga qo‘yish."}, {"n": 36, "term": "Absolyutizm", "definition": "Mutlaq va o‘zgarmas tamoyillarni tan oluvchi qarash; siyosatda cheklanmagan hokimiyat shakli."}, {"n": 37, "term": "Mifologiya", "definition": "Afsona va rivoyatlar orqali olamni tushuntiruvchi dunyoqarash shakli."}, {"n": 38, "term": "Ekzistensializm", "definition": "Inson mavjudligi, erkinligi va hayot ma’nosini o‘rganuvchi yo‘nalish."}, {"n": 39, "term": "Personalizm", "definition": "Shaxsni markaziy qadriyat va mustaqil mavjudlik sifatida talqin qiluvchi yo‘nalish."}, {"n": 40, "term": "Strukturalizm", "definition": "Hodisalarni ichki tuzilma va munosabatlar tizimi orqali o‘rganuvchi yo‘nalish."}, {"n": 41, "term": "Poststrukturalizm", "definition": "Ma’no va tuzilmalarni o‘zgaruvchan hamda ko‘p talqinli deb ko‘ruvchi yo‘nalish."}, {"n": 42, "term": "Postmodernizm", "definition": "Yagona universal qarashlarga shubha bilan qaraydigan zamonaviy madaniy-falsafiy yo‘nalish."}, {"n": 43, "term": "Pozitivizm", "definition": "Bilimni ilmiy kuzatish va tajribaga asoslovchi yo‘nalish."}, {"n": 44, "term": "Neopozitivizm", "definition": "Ilmiy til, mantiq va tekshiriluvchanlikka urg‘u beruvchi pozitivizm shakli."}, {"n": 45, "term": "Irratsionalizm", "definition": "Aql bilan to‘liq izohlab bo‘lmaydigan omillarga urg‘u beruvchi yo‘nalish."}, {"n": 46, "term": "Apeyron", "definition": "Anaksimandrda olamning cheksiz va noaniq boshlang‘ich asosi."}, {"n": 47, "term": "Paradigma", "definition": "Ilmiy hamjamiyat qabul qilgan nazariya va metodlar namunasi."}, {"n": 48, "term": "Transsendental", "definition": "Bilish va tajribaning imkoniyat shartlariga oid tushuncha."}, {"n": 49, "term": "Kategoriyalar", "definition": "Borliq va tafakkurning eng umumiy tushunchalari."}, {"n": 50, "term": "Substansiya", "definition": "Narsalar va hodisalarning tub, birlamchi asosi."}, {"n": 51, "term": "Dialektik inkor", "definition": "Eski holatni yangisi bilan almashtirish va muhim jihatlarini davom ettirish."}, {"n": 52, "term": "Sintez", "definition": "Alohida qismlarni yagona butunlikka birlashtirish usuli."}, {"n": 53, "term": "Analiz", "definition": "Butunni tarkibiy qismlarga ajratib o‘rganish usuli."}, {"n": 54, "term": "Induksiya", "definition": "Xususiy faktlardan umumiy xulosa chiqarish usuli."}, {"n": 55, "term": "Deduksiya", "definition": "Umumiy qoidadan xususiy xulosa chiqarish usuli."}, {"n": 56, "term": "Analogiya", "definition": "O‘xshashlik asosida xulosa chiqarish usuli."}, {"n": 57, "term": "Aql", "definition": "Fikrlash va anglash qobiliyati."}, {"n": 58, "term": "Ong", "definition": "Voqelikni anglash va aks ettirishning oliy shakli."}, {"n": 59, "term": "Intellekt", "definition": "Bilish, o‘rganish va muammolarni hal qilish qobiliyatlari majmuasi."}, {"n": 60, "term": "Ruh", "definition": "Insonning ma’naviy yoki nomoddiy mohiyatini ifodalovchi tushuncha."}, {"n": 61, "term": "Qadriyat", "definition": "Inson yoki jamiyat muhim deb biladigan narsa va tamoyil."}, {"n": 62, "term": "Me’yor", "definition": "Xulq yoki faoliyatni tartibga soluvchi qoida va talab."}, {"n": 63, "term": "Apologetika", "definition": "Diniy ta’limotni dalillar bilan himoya qilish yo‘nalishi."}, {"n": 64, "term": "Teologiya", "definition": "Xudo va diniy ta’limotlar haqidagi tizimli ta’limot."}, {"n": 65, "term": "Kosmologiya", "definition": "Olam va koinotning tuzilishi hamda rivojlanishini o‘rganuvchi ta’limot."}, {"n": 66, "term": "Antropologiya", "definition": "Inson va uning kelib chiqishi, tabiati hamda hayotini o‘rganuvchi fan."}, {"n": 67, "term": "Sinergetika", "definition": "Murakkab tizimlarda o‘z-o‘zini tashkil etish jarayonlarini o‘rganuvchi yo‘nalish."}, {"n": 68, "term": "Subyekt", "definition": "Bilish yoki faoliyatni amalga oshiruvchi tomon."}, {"n": 69, "term": "Obyekt", "definition": "Bilish yoki faoliyat qaratilgan narsa va hodisa."}, {"n": 70, "term": "Bilish", "definition": "Borliqni anglash va bilim hosil qilish jarayoni."}, {"n": 71, "term": "Haqiqat", "definition": "Bilimning voqelikka mos kelishi."}, {"n": 72, "term": "G‘oya", "definition": "Faoliyat va tafakkurni yo‘naltiruvchi asosiy fikr."}, {"n": 73, "term": "Tasavvur", "definition": "Narsa va hodisalarning obrazini ongda tiklash yoki yaratish."}, {"n": 74, "term": "Tajriba", "definition": "Amaliy faoliyatdan olingan bilim yoki nazoratli ilmiy sinov."}, {"n": 75, "term": "Intuitsiya", "definition": "Bevosita, tez anglash yoki ichki sezgi orqali xulosa qilish."}, {"n": 76, "term": "Ehtiyoj", "definition": "Hayot va rivojlanish uchun zarur narsalarga bo‘lgan talab."}, {"n": 77, "term": "Erkinlik", "definition": "Ongli tanlov va faoliyatni amalga oshirish imkoniyati."}, {"n": 78, "term": "Mas’uliyat", "definition": "Qaror va xatti-harakat oqibatlari uchun javobgarlik."}, {"n": 79, "term": "Burch", "definition": "Bajarilishi lozim bo‘lgan axloqiy yoki ijtimoiy majburiyat."}, {"n": 80, "term": "Borliq", "definition": "Mavjud bo‘lgan barcha narsalarning umumiyligi."}, {"n": 81, "term": "Hodisa", "definition": "Voqelikda namoyon bo‘ladigan o‘zgarish yoki holat."}, {"n": 82, "term": "Empatiya", "definition": "Boshqa insonning hissiyot va kechinmalarini tushunish qobiliyati."}, {"n": 83, "term": "Noosfera", "definition": "Inson aqli va faoliyati ta’siri kuchaygan biosfera bosqichi."}, {"n": 84, "term": "Kognitivizm", "definition": "Bilish va axborotni qayta ishlash jarayonlariga urg‘u beruvchi yondashuv."}, {"n": 85, "term": "Teosentrizm", "definition": "Xudoni dunyoqarashning markaziga qo‘yuvchi qarash."}, {"n": 86, "term": "Semiotika", "definition": "Belgilar va belgi tizimlari haqidagi ta’limot."}, {"n": 87, "term": "Sinergetik tafakkur", "definition": "Murakkab tizimlarni o‘z-o‘zini tashkil etish va ko‘p omilli rivojlanish orqali anglash."}, {"n": 88, "term": "Kosmotsentrizm", "definition": "Koinotni dunyoqarash markaziga qo‘yuvchi qarash."}, {"n": 89, "term": "Teleologiya", "definition": "Maqsad va yakuniy natija orqali tushuntirish ta’limoti."}, {"n": 90, "term": "Antroposentrizm", "definition": "Insonni dunyoqarash markaziga qo‘yuvchi qarash."}, {"n": 91, "term": "Naturfalsafa", "definition": "Tabiatni falsafiy jihatdan tushuntiruvchi ta’limot."}, {"n": 92, "term": "Irratsionallik", "definition": "Mantiqiy-aqliy izoh bilan to‘liq qamrab olinmaydigan jihat."}, {"n": 93, "term": "Egoizm", "definition": "O‘z manfaatini boshqalarnikidan ustun qo‘yish."}, {"n": 94, "term": "Realizm", "definition": "Ongdan mustaqil voqelik mavjudligini tan oluvchi qarash."}, {"n": 95, "term": "Nominalizm", "definition": "Umumiy tushunchalarni mustaqil mavjud mohiyat emas, nom deb biluvchi qarash."}, {"n": 96, "term": "Konseptualizm", "definition": "Umumiy tushunchalarni aql hosil qiladigan konseptlar sifatida talqin qilish."}, {"n": 97, "term": "Skeptik yondashuv", "definition": "Da’volarni dalil asosida tanqidiy tekshirish usuli."}, {"n": 98, "term": "Transgumanizm", "definition": "Texnologiya orqali inson imkoniyatlarini kengaytirish g‘oyasi."}, {"n": 99, "term": "Falsafiy antropologiya", "definition": "Inson mohiyati va mavjudligini falsafiy o‘rganuvchi soha."}, {"n": 100, "term": "E’tiqod", "definition": "Muayyan qarash yoki qadriyatga ichki ishonch va sodiqlik."}];
+let order=[], idx=0, score=0, answered=false, missed=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function start(){order=shuffle(terms);idx=0;score=0;answered=false;missed=[];$("questionArea").style.display="";$("result").classList.remove("show");$("quiz").style.display="";render();}
+function render(){
+  answered=false;
+  const q=order[idx];
+  $("progressText").textContent=`Savol ${idx+1} / ${order.length}`;
+  $("scoreText").textContent=`To‘g‘ri: ${score}`;
+  $("bar").style.width=`${idx/order.length*100}%`;
+  $("qnum").textContent=`${idx+1}-savol`;
+  $("term").textContent=q.term;
+  $("feedback").className="feedback";$("feedback").textContent="";
+  $("next").disabled=true;$("next").textContent=idx===order.length-1?"Natijani ko‘rish →":"Keyingi savol →";
+  const wrong=shuffle(terms.filter(t=>t.n!==q.n)).slice(0,3);
+  const choices=shuffle([{...q,correct:true},...wrong.map(t=>({...t,correct:false}))]);
+  $("answers").innerHTML="";
+  choices.forEach((choice,i)=>{
+    const btn=document.createElement("button");btn.className="option";
+    btn.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${escapeHtml(choice.definition)}</span>`;
+    btn.addEventListener("click",()=>choose(btn,choice,q,choices));
+    $("answers").appendChild(btn);
+  });
+}
+function choose(btn,choice,q,choices){
+  if(answered)return;answered=true;
+  const buttons=[...$("answers").children];buttons.forEach(b=>b.disabled=true);
+  const correct=choice.n===q.n;
+  if(correct){score++;btn.classList.add("correct");$("feedback").className="feedback show good";$("feedback").innerHTML="<strong>To‘g‘ri!</strong> Izohni eslab qolishga harakat qil.";}
+  else{
+    btn.classList.add("wrong");const right=buttons[choices.findIndex(c=>c.n===q.n)];right.classList.add("correct");
+    missed.push(q);
+    $("feedback").className="feedback show bad";
+    $("feedback").innerHTML=`<strong>Xato javob.</strong><div class="explain">To‘g‘ri izoh: <b>${escapeHtml(q.definition)}</b><br>Atama: <b>${escapeHtml(q.term)}</b>. Shu ta’rifni bir marta qayta o‘qib ol.</div>`;
+  }
+  $("scoreText").textContent=`To‘g‘ri: ${score}`;$("next").disabled=false;
+}
+function next(){if(!answered)return;if(idx<order.length-1){idx++;render();}else finish();}
+function finish(){
+  $("questionArea").style.display="none";$("result").classList.add("show");$("bar").style.width="100%";
+  $("finalScore").textContent=`${score} / 100`;
+  const pct=score;
+  $("resultText").textContent=pct>=90?"Ajoyib! Atamalarni juda yaxshi eslab qolding.":pct>=70?"Yaxshi natija! Xato qilgan atamalarni yana bir bor takrorla.":"Yana bir marta mashq qil: takrorlash atamalarni yodda saqlashga yordam beradi.";
+  $("review").innerHTML=missed.length?`<h3>Qayta ko‘rib chiqiladigan atamalar (${missed.length})</h3>`+missed.map(q=>`<p><b>${escapeHtml(q.term)}</b> — ${escapeHtml(q.definition)}</p>`).join(""):"<h3>Hech qanday xato yo‘q — zo‘r!</h3>";
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("next").addEventListener("click",next);$("restart").addEventListener("click",start);start();
+</script>
+</body>
+</html>
