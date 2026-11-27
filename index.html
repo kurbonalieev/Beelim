@@ -3,29 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="BEELIM — matematika, ingliz tili va falsafani interaktiv darslar orqali o‘rganing.">
-  <title>BEELIM — bilim olishning yangi yo‘li</title>
+  <meta name="theme-color" content="#101d3a">
+  <meta name="description" content="BeeLIM — matematika, ingliz tili va falsafani interaktiv darslar orqali o‘rganing.">
+  <title>BeeLIM — bilim olishning yangi yo‘li</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/branding.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Asosiy qismga o‘tish</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#/" aria-label="BEELIM bosh sahifasi"><span class="brand-mark">b<span>.</span></span><span>BEELIM</span></a>
+      <a class="brand" href="#/" aria-label="BeeLIM bosh sahifasi"><img class="brand-logo" src="assets/beelim-logo.svg" alt=""><span>BeeLIM</span></a>
       <nav class="desktop-nav" aria-label="Asosiy navigatsiya">
         <a href="#/">Bosh sahifa</a><a href="#/subjects">Fanlar</a><a href="#/progress">Mening natijam</a>
       </nav>
-      <div class="top-actions"><button class="nav-search" type="button" data-focus-search aria-label="Qidiruvni ochish">⌕ <span>Qidirish</span><kbd>⌘ K</kbd></button><a class="avatar-link" href="#/progress" aria-label="Mening natijam">✦</a><button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false">☰</button></div>
+      <div class="top-actions"><button class="nav-search" type="button" data-focus-search aria-label="Qidiruvni ochish">⌕ <span>Qidirish</span><kbd>⌘ K</kbd></button><a class="avatar-link" href="#/progress" aria-label="Mening natijam">↗</a></div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
     </div>
     <nav class="mobile-nav" id="mobileNav" aria-label="Mobil navigatsiya"><a href="#/">Bosh sahifa</a><a href="#/subjects">Fanlar</a><a href="#/progress">Mening natijam</a></nav>
   </header>
-  <main id="main" tabindex="-1"><div class="loading-state">BEELIM yuklanmoqda…</div></main>
-  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="#/"><span class="brand-mark">b<span>.</span></span><span>BEELIM</span></a><p>Har kuni ozgina o‘rganing. Katta natijalarga erishing.</p><div class="footer-links"><a href="#/subjects">Fanlar</a><a href="#/progress">Mening natijam</a><a href="Falsafa_100_atama_interaktiv_test.html">100 ta falsafa atamasi</a></div><small>© <span id="year"></span> BEELIM · Bilim hammaga ochiq.</small></div></footer>
+  <main id="main" tabindex="-1"><div class="loading-state">BeeLIM yuklanmoqda…</div></main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="#/" aria-label="BeeLIM bosh sahifasi"><img class="brand-logo" src="assets/beelim-logo.svg" alt=""><span>BeeLIM</span></a><p>Har kuni ozgina o‘rganing — katta natijalarga erishing.</p><span>© <span id="year"></span> BeeLIM</span></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="js/data.js"></script><script src="js/progress.js"></script><script src="js/quiz.js"></script><script src="js/search.js"></script><script src="js/app.js"></script>
+  <script>
+    (function(){const button=document.getElementById('menuToggle'),nav=document.getElementById('mobileNav');if(button&&nav){button.addEventListener('click',function(){const open=nav.classList.toggle('is-open');button.setAttribute('aria-expanded',String(open));});nav.addEventListener('click',function(event){if(event.target.closest('a')){nav.classList.remove('is-open');button.setAttribute('aria-expanded','false');}});}})();
+  </script>
 </body>
 </html>

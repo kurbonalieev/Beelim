@@ -1,0 +1,18 @@
+/* BeeLIM identity — additive overrides to keep the existing learning UI intact. */
+:root{--brand-navy:#101d3a;--brand-white:#fff}
+.topbar{background:var(--brand-navy);color:var(--brand-white);border-bottom-color:rgba(255,255,255,.12)}
+.topbar .brand,.topbar .desktop-nav a,.topbar .nav-search,.topbar .avatar-link,.topbar .menu-toggle{color:var(--brand-white)}
+.topbar .brand{gap:10px;font-weight:800;letter-spacing:.01em}
+.brand-logo{display:block;width:40px;height:40px;flex:0 0 auto;object-fit:contain}
+.topbar .nav-search{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08)}
+.topbar .nav-search kbd{color:#fff;border-color:rgba(255,255,255,.28)}
+.topbar .desktop-nav a:hover,.topbar .mobile-nav a:hover{color:#cbd8ff}
+.mobile-nav{background:var(--brand-navy);border-top:1px solid rgba(255,255,255,.12)}
+.mobile-nav a{color:#fff}
+.menu-toggle{display:none;border:0;background:transparent;font:inherit;font-size:22px;cursor:pointer}
+.footer-brand{gap:9px;color:var(--brand-navy);font-weight:800}
+.footer-brand .brand-logo{width:34px;height:34px}
+.hero{position:relative}
+.hero::after{content:"";position:absolute;right:clamp(20px,5vw,72px);top:50%;width:clamp(54px,8vw,100px);aspect-ratio:1;transform:translateY(-50%);background:url('../assets/beelim-logo.svg') center/contain no-repeat;pointer-events:none}
+@media(max-width:650px){.menu-toggle{display:block;color:#fff}.mobile-nav.is-open{display:flex}.brand-logo{width:36px;height:36px}.hero::after{right:18px;top:24px;width:46px;transform:none;opacity:.92}}
+@media(prefers-reduced-motion:reduce){.mobile-nav{transition:none!important}}
