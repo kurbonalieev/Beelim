@@ -1,0 +1,4 @@
+/* Search subjects, lesson titles, descriptions, and lesson topic text. */
+(function(){
+  window.BEELIM_SEARCH={find(query){const q=query.trim().toLocaleLowerCase();if(!q)return[];const {subjects,lessons}=BEELIM_DATA;const results=[];subjects.forEach(s=>{if(`${s.name} ${s.description}`.toLocaleLowerCase().includes(q))results.push({type:'subject',title:s.name,description:s.description,href:`#/subject/${s.id}`,icon:s.icon})});lessons.forEach(l=>{const s=subjects.find(x=>x.id===l.subjectId);const topic=l.sections.map(x=>`${x.title} ${x.body} ${x.definition||''}`).join(' ');if(`${l.title} ${l.description} ${topic} ${s.name}`.toLocaleLowerCase().includes(q))results.push({type:'lesson',title:l.title,description:`${s.name} · ${l.description}`,href:`#/lesson/${l.id}`,icon:s.icon,lesson:l})});return results.slice(0,12)}};
+})();
